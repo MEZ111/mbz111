@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هل يمكن سرقة الإنسان دون أن يختفي؟ | محمد البارقي</title>
+
+    <!-- Open Graph / Twitter Meta Tags -->
+    <meta name="description" content="تخيل تصحى الصبح، وتلقى جوالك يغرق برسائل ومقاطع... واحد منها بصوتك ووجهك يعترف بشي ما سويته، والكل مصدّق. مقال طويل ومعمّق بقلم محمد البارقي.">
+    <meta property="og:title" content="هل يمكن سرقة الإنسان دون أن يختفي؟">
+    <meta property="og:description" content="عن التزييف العميق، الخوارزميات التي تحوّلنا إلى سلعة، الذاكرة المزروعة، وجاهزية القضاء أمام تلبيس القضايا الرقمية.">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="هل يمكن سرقة الإنسان دون أن يختفي؟">
+    <meta name="twitter:description" content="مقال استقصائي تفاعلي بقلم محمد البارقي حول الهوية الرقمية وإعادة إنتاج الإنسان.">
+
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1026'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='34' fill='%23F43F5E'%3E%D8%9F%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Font: IBM Plex Sans Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ========== BASE RESET & SAFE DEFAULTS ========== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --font-scale: 1;
+            --navy: #0B1026;
+            --neon-pink: #F43F5E;
+            --royal-blue: #2538C8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--navy);
+            color: #18181B;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            overflow-x: hidden;
+            background-color: var(--navy);
+            color: #18181B;
+            line-height: 1.9;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Ensure immediate visibility for all content (zero opacity traps) */
+        section, article, header, footer, div, p, h1, h2, h3, blockquote, li {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .sec {
+            padding: 62px 22px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        @media (min-width: 768px) {
+            .sec {
+                padding: 84px 28px;
+            }
+        }
+
+        /* ========== TYPOGRAPHY SYSTEM ========== */
+        .prose {
+            font-size: calc(1.07rem * var(--font-scale));
+            line-height: 1.92;
+        }
+
+        .prose p {
+            margin-bottom: 1.32rem;
+        }
+
+        .prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        .sec-num {
+            display: block;
+            font-size: clamp(3.8rem, 15vw, 5.5rem);
+            font-weight: 700;
+            line-height: 0.92;
+            color: transparent;
+            -webkit-text-stroke: 2px var(--accent);
+            margin-bottom: 0.65rem;
+            user-select: none;
+            text-align: right;
+        }
+
+        .sec-title {
+            font-size: clamp(1.95rem, 6.9vw, 2.85rem);
+            font-weight: 700;
+            line-height: 1.24;
+            color: var(--accent);
+            text-shadow: 2px 2px 0 var(--title-shadow, rgba(0, 0, 0, 0.14));
+            margin-bottom: 0.75rem;
+        }
+
+        .sec-bar {
+            width: 88px;
+            height: 6px;
+            border-radius: 99px;
+            background-color: var(--accent);
+            margin-bottom: 2.15rem;
+        }
+
+        .hl {
+            font-weight: 700;
+            background: var(--hl-bg, rgba(244, 63, 94, 0.16));
+            padding: 0.06rem 0.34rem;
+            border-radius: 6px;
+        }
+
+        .ref-link {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            line-height: 1.4;
+            padding: 0.06rem 0.44rem;
+            border-radius: 6px;
+            text-decoration: none;
+            color: var(--accent);
+            background: rgba(128, 128, 128, 0.15);
+            margin: 0 0.12rem;
+            vertical-align: middle;
+            transition: opacity 0.2s ease;
+        }
+
+        .ref-link:hover {
+            opacity: 0.72;
+        }
+
+        .pull-quote {
+            margin: 2rem 0;
+            padding: 1.25rem 1.35rem;
+            border-right: 4px solid var(--accent);
+            background: var(--card-bg, rgba(255, 255, 255, 0.6));
+            border-radius: 14px 4px 4px 14px;
+            font-size: calc(1.16rem * var(--font-scale));
+            font-weight: 700;
+            line-height: 1.75;
+        }
+
+        /* Clean inline SVG container */
+        .svg-box {
+            margin: 0 auto 2.2rem;
+            max-width: 310px;
+            text-align: center;
+        }
+
+        .svg-box.wide {
+            max-width: 360px;
+        }
+
+        .svg-caption {
+            margin-top: 0.7rem;
+            font-size: 0.87rem;
+            font-weight: 500;
+            opacity: 0.78;
+            line-height: 1.5;
+        }
+
+        @keyframes wavePulse {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.55); }
+        }
+        .wave-1 { transform-box: fill-box; transform-origin: center; animation: wavePulse 1.9s ease-in-out infinite; }
+        .wave-2 { transform-box: fill-box; transform-origin: center; animation: wavePulse 1.9s ease-in-out infinite 0.35s; }
+        .wave-3 { transform-box: fill-box; transform-origin: center; animation: wavePulse 1.9s ease-in-out infinite 0.7s; }
+
+        /* ========== 1. STICKY TOP BAR ========== */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+            color: #0F172A;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        body.dark-mode .topbar {
+            background: rgba(11, 16, 38, 0.95);
+            border-bottom-color: rgba(255, 255, 255, 0.12);
+            color: #F8FAFC;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 3px;
+            background: rgba(37, 56, 200, 0.12);
+        }
+
+        body.dark-mode .progress-track {
+            background: rgba(96, 165, 250, 0.16);
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: var(--royal-blue);
+            transition: width 0.08s linear;
+        }
+
+        body.dark-mode .progress-bar {
+            background: #60A5FA;
+        }
+
+        .topbar-inner {
+            height: 50px;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .topbar-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: inherit;
+            text-decoration: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 44vw;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .nav-btn {
+            height: 32px;
+            padding: 0 9px;
+            border-radius: 8px;
+            border: 1px solid rgba(15, 23, 42, 0.15);
+            background: rgba(15, 23, 42, 0.04);
+            color: inherit;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(37, 56, 200, 0.1);
+            border-color: rgba(37, 56, 200, 0.35);
+        }
+
+        body.dark-mode .nav-btn {
+            border-color: rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        body.dark-mode .nav-btn:hover {
+            background: rgba(96, 165, 250, 0.2);
+            border-color: rgba(96, 165, 250, 0.45);
+        }
+
+        /* Slide-over TOC Drawer */
+        .toc-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 16, 38, 0.56);
+            z-index: 190;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+
+        .toc-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .toc-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: min(310px, 85vw);
+            height: 100vh;
+            background: #FFFFFF;
+            color: #0F172A;
+            z-index: 200;
+            padding: 20px 18px;
+            overflow-y: auto;
+            transform: translateX(100%);
+            transition: transform 0.25s ease;
+            box-shadow: -8px 0 32px rgba(0, 0, 0, 0.18);
+        }
+
+        body.dark-mode .toc-drawer {
+            background: #0B1026;
+            color: #F8FAFC;
+            border-left: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .toc-drawer.open {
+            transform: translateX(0);
+        }
+
+        .toc-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 14px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(128, 128, 128, 0.22);
+        }
+
+        .toc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .toc-item {
+            display: block;
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: inherit;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: background-color 0.2s ease;
+        }
+
+        .toc-item:hover {
+            background: rgba(37, 56, 200, 0.1);
+        }
+
+        body.dark-mode .toc-item:hover {
+            background: rgba(96, 165, 250, 0.16);
+        }
+
+        /* ========== 2. HERO (MIDNIGHT NAVY #0B1026) ========== */
+        .hero {
+            background: var(--navy);
+            color: #FFFFFF;
+            padding: 50px 22px 58px;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .hero {
+                padding: 72px 28px 76px;
+            }
+        }
+
+        .hero-title-stack {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 26px;
+            max-width: 620px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.15rem, 8.6vw, 3.65rem);
+            font-weight: 700;
+            line-height: 1.18;
+            position: relative;
+            z-index: 2;
+            color: #FFFFFF;
+        }
+
+        .hero-title-ghost {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            color: var(--neon-pink);
+            pointer-events: none;
+            user-select: none;
+            transform: translate(10px, 5px);
+            transition: transform 0.06s linear;
+        }
+
+        .hero-silhouette {
+            max-width: 245px;
+            margin: 0 auto 24px;
+        }
+
+        .slider-box {
+            max-width: 320px;
+            margin: 0 auto 24px;
+            text-align: center;
+        }
+
+        .slider-label {
+            display: block;
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.92);
+            margin-bottom: 10px;
+        }
+
+        .glitch-range {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 5px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.25);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .glitch-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 3px solid var(--royal-blue);
+            cursor: pointer;
+        }
+
+        .glitch-range::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 3px solid var(--royal-blue);
+            cursor: pointer;
+        }
+
+        .hero-meta {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        /* ========== 3. OPENING HOOK (#FAF8F5) ========== */
+        #hook {
+            background: #FAF8F5;
+            color: #1C1917;
+            --accent: #A31616;
+            --hl-bg: rgba(163, 22, 22, 0.12);
+            --card-bg: #FFFFFF;
+        }
+
+        body.dark-mode #hook {
+            background: #14161D;
+            color: #F3F4F6;
+            --accent: #F87171;
+            --hl-bg: rgba(248, 113, 113, 0.2);
+            --card-bg: #1E222D;
+        }
+
+        .hook-lead {
+            font-size: calc(1.26rem * var(--font-scale));
+            font-weight: 700;
+            line-height: 1.68;
+            margin-bottom: 1.6rem;
+            padding-right: 16px;
+            border-right: 4px solid var(--accent);
+        }
+
+        .stat-callout {
+            margin: 2rem 0;
+            padding: 1.45rem 1.5rem;
+            border-radius: 16px;
+            background: var(--card-bg);
+            border: 1px solid rgba(128, 128, 128, 0.2);
+            border-right: 5px solid var(--accent);
+        }
+
+        .stat-number {
+            font-size: clamp(2.15rem, 8.8vw, 3.1rem);
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--accent);
+            margin-bottom: 0.4rem;
+        }
+
+        /* ========== 4. SECTION 1: PEACH #F8E3D9 / CRIMSON #A31616 ========== */
+        #s1 {
+            background: #F8E3D9;
+            color: #2A1210;
+            --accent: #A31616;
+            --title-shadow: rgba(163, 22, 22, 0.18);
+            --hl-bg: rgba(163, 22, 22, 0.14);
+            --card-bg: rgba(255, 255, 255, 0.65);
+        }
+
+        body.dark-mode #s1 {
+            background: #231211;
+            color: #FDECE7;
+            --accent: #F87171;
+            --title-shadow: rgba(248, 113, 113, 0.22);
+            --hl-bg: rgba(248, 113, 113, 0.22);
+            --card-bg: rgba(255, 255, 255, 0.06);
+        }
+
+        /* ========== 5. SECTION 2: SKY #E6F2F8 / TEAL #0D5C75 ========== */
+        #s2 {
+            background: #E6F2F8;
+            color: #0B2530;
+            --accent: #0D5C75;
+            --title-shadow: rgba(13, 92, 117, 0.16);
+            --hl-bg: rgba(13, 92, 117, 0.14);
+            --card-bg: rgba(255, 255, 255, 0.72);
+        }
+
+        body.dark-mode #s2 {
+            background: #0D1E26;
+            color: #E4F4FA;
+            --accent: #38BDF8;
+            --title-shadow: rgba(56, 189, 248, 0.2);
+            --hl-bg: rgba(56, 189, 248, 0.2);
+            --card-bg: rgba(255, 255, 255, 0.06);
+        }
+
+        .split-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin: 1.9rem 0;
+        }
+
+        @media (min-width: 600px) {
+            .split-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .split-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(13, 92, 117, 0.22);
+            border-top: 4px solid var(--accent);
+            border-radius: 14px;
+            padding: 1.25rem 1.3rem;
+        }
+
+        body.dark-mode .split-card {
+            border-color: rgba(56, 189, 248, 0.25);
+            border-top-color: var(--accent);
+        }
+
+        .split-card h3 {
+            color: var(--accent);
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin-bottom: 0.45rem;
+        }
+
+        .split-card p {
+            font-size: 0.96rem;
+            margin-bottom: 0;
+        }
+
+        /* ========== 6. SECTION 3: WARM CREAM #F7F1E3 / AMBER #B45309 ========== */
+        #s3 {
+            background: #F7F1E3;
+            color: #291808;
+            --accent: #B45309;
+            --title-shadow: rgba(180, 83, 9, 0.16);
+            --hl-bg: rgba(180, 83, 9, 0.14);
+            --card-bg: rgba(255, 255, 255, 0.72);
+        }
+
+        body.dark-mode #s3 {
+            background: #1F180D;
+            color: #FBF1DF;
+            --accent: #FBBF24;
+            --title-shadow: rgba(251, 191, 36, 0.2);
+            --hl-bg: rgba(251, 191, 36, 0.2);
+            --card-bg: rgba(255, 255, 255, 0.06);
+        }
+
+        .stat-hero {
+            text-align: center;
+            padding: 1.9rem 1.35rem;
+            margin: 1.8rem 0 2rem;
+            border-radius: 18px;
+            background: var(--card-bg);
+            border: 1px solid rgba(180, 83, 9, 0.22);
+        }
+
+        .stat-hero-num {
+            font-size: clamp(3.8rem, 15vw, 5.2rem);
+            font-weight: 700;
+            line-height: 1;
+            color: var(--accent);
+            margin-bottom: 0.65rem;
+        }
+
+        /* ========== 7. SECTION 4: SOFT SAND #F4EFE6 / COPPER #9A3412 ========== */
+        #s4 {
+            background: #F4EFE6;
+            color: #29160B;
+            --accent: #9A3412;
+            --title-shadow: rgba(154, 52, 18, 0.16);
+            --hl-bg: rgba(154, 52, 18, 0.14);
+            --card-bg: rgba(255, 255, 255, 0.7);
+        }
+
+        body.dark-mode #s4 {
+            background: #1E1610;
+            color: #F7ECE2;
+            --accent: #FB923C;
+            --title-shadow: rgba(251, 146, 60, 0.2);
+            --hl-bg: rgba(251, 146, 60, 0.2);
+            --card-bg: rgba(255, 255, 255, 0.06);
+        }
+
+        .pill-compare {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 1.6rem 0 1.9rem;
+        }
+
+        .cmp-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 99px;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .cmp-pill.bot {
+            background: var(--accent);
+            color: #FFFFFF;
+        }
+
+        body.dark-mode .cmp-pill.bot {
+            color: #29160B;
+        }
+
+        .cmp-pill.human {
+            background: var(--card-bg);
+            color: inherit;
+            border: 1.5px solid var(--accent);
+        }
+
+        .dot-live {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #22C55E;
+            flex-shrink: 0;
+        }
+
+        /* ========== 8. SECTION 5: BLUSH #F5E9E7 / BURGUNDY #7F1D1D ========== */
+        #s5 {
+            background: #F5E9E7;
+            color: #291010;
+            --accent: #7F1D1D;
+            --title-shadow: rgba(127, 29, 29, 0.16);
+            --hl-bg: rgba(127, 29, 29, 0.14);
+            --card-bg: rgba(255, 255, 255, 0.72);
+        }
+
+        body.dark-mode #s5 {
+            background: #211212;
+            color: #F7E9E7;
+            --accent: #FCA5A5;
+            --title-shadow: rgba(252, 165, 165, 0.2);
+            --hl-bg: rgba(252, 165, 165, 0.2);
+            --card-bg: rgba(255, 255, 255, 0.06);
+        }
+
+        /* ========== 9. SECTION 6: OBSIDIAN #11110E / GOLD #EAB308 ========== */
+        #s6 {
+            background: #11110E;
+            color: #F5F5F0;
+            --accent: #EAB308;
+            --title-shadow: rgba(234, 179, 8, 0.2);
+            --hl-bg: rgba(234, 179, 8, 0.22);
+            --card-bg: #1B1B16;
+        }
+
+        .sol-list {
+            margin-top: 1.7rem;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .sol-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(234, 179, 8, 0.28);
+            border-right: 4px solid #EAB308;
+            border-radius: 14px;
+            padding: 1.15rem 1.25rem;
+        }
+
+        .sol-head {
+            font-weight: 700;
+            font-size: 1.02rem;
+            margin-bottom: 0.35rem;
+            color: #EAB308;
+        }
+
+        .sol-item p {
+            font-size: 0.96rem;
+            margin-bottom: 0;
+            color: rgba(245, 245, 240, 0.92);
+        }
+
+        /* ========== 10. SECTION 7: SAGE #EEF2E6 / FOREST #1E4D2B ========== */
+        #s7 {
+            background: #EEF2E6;
+            color: #142619;
+            --accent: #1E4D2B;
+            --title-shadow: rgba(30, 77, 43, 0.16);
+            --hl-bg: rgba(30, 77, 43, 0.14);
+            --card-bg: rgba(255, 255, 255, 0.72);
+        }
+
+        body.dark-mode #s7 {
+            background: #101C14;
+            color: #E6F2E9;
+            --accent: #4ADE80;
+            --title-shadow: rgba(74, 222, 128, 0.2);
+            --hl-bg: rgba(74, 222, 128, 0.2);
+            --card-bg: rgba(255, 255, 255, 0.06);
+        }
+
+        /* ========== 11. SECTION 8: SOFT PINK #F6E3EE / BERRY #8E1B4C ========== */
+        #s8 {
+            background: #F6E3EE;
+            color: #2C0D1D;
+            --accent: #8E1B4C;
+            --title-shadow: rgba(142, 27, 76, 0.18);
+            --hl-bg: rgba(142, 27, 76, 0.14);
+            --card-bg: rgba(255, 255, 255, 0.65);
+        }
+
+        body.dark-mode #s8 {
+            background: #23101B;
+            color: #F8E9F2;
+            --accent: #F472B6;
+            --title-shadow: rgba(244, 114, 182, 0.2);
+            --hl-bg: rgba(244, 114, 182, 0.2);
+            --card-bg: rgba(255, 255, 255, 0.06);
+        }
+
+        /* ========== 12. FINALE: LIGHT GRAY #EEF0F2 / ROYAL BLUE #2538C8 ========== */
+        #finale {
+            background: #EEF0F2;
+            color: #111827;
+            --accent: #2538C8;
+            --title-shadow: rgba(37, 56, 200, 0.18);
+            --hl-bg: rgba(37, 56, 200, 0.12);
+            --card-bg: rgba(255, 255, 255, 0.85);
+        }
+
+        body.dark-mode #finale {
+            background: #111524;
+            color: #EEF2FF;
+            --accent: #818CF8;
+            --title-shadow: rgba(129, 140, 248, 0.2);
+            --hl-bg: rgba(129, 140, 248, 0.2);
+            --card-bg: rgba(255, 255, 255, 0.06);
+        }
+
+        .questions-list {
+            list-style: none;
+            margin: 1.6rem 0 2.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .questions-list li {
+            padding: 0.95rem 1.15rem;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border-right: 3px solid var(--accent);
+            font-size: calc(1.01rem * var(--font-scale));
+            font-weight: 500;
+        }
+
+        .final-question-card {
+            padding: 2rem 1.5rem;
+            border-radius: 18px;
+            background: var(--navy);
+            color: #FFFFFF;
+            text-align: center;
+            border: 2px solid var(--royal-blue);
+        }
+
+        .final-question-card p {
+            font-size: clamp(1.24rem, 4.7vw, 1.68rem);
+            font-weight: 700;
+            line-height: 1.62;
+            margin: 0;
+        }
+
+        /* ========== 13. REFERENCES & FOOTER ========== */
+        #references {
+            background: #F4F4F5;
+            color: #18181B;
+            padding: 46px 22px;
+            --accent: #2538C8;
+        }
+
+        body.dark-mode #references {
+            background: #0D1019;
+            color: #E5E7EB;
+            --accent: #60A5FA;
+        }
+
+        .ref-list {
+            padding-right: 1.2rem;
+            font-size: 0.92rem;
+            line-height: 1.85;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .site-footer {
+            background: var(--navy);
+            color: #FFFFFF;
+            padding: 46px 22px 54px;
+            text-align: center;
+        }
+
+        .share-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 18px 0 26px;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 18px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .share-btn:hover {
+            background: var(--neon-pink);
+            border-color: var(--neon-pink);
+        }
+
+        .credit-line {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.74);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #111827;
+            color: #FFFFFF;
+            padding: 10px 20px;
+            border-radius: 99px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: none;
+            z-index: 300;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. STICKY TOP BAR -->
+    <header class="topbar">
+        <div class="progress-track">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="topbar-inner">
+            <a href="#top" class="topbar-title">هل يمكن سرقة الإنسان؟</a>
+            <div class="topbar-actions">
+                <button type="button" class="nav-btn" id="fontDown" aria-label="تصغير الخط">A-</button>
+                <button type="button" class="nav-btn" id="fontUp" aria-label="تكبير الخط">A+</button>
+                <button type="button" class="nav-btn" id="themeBtn" aria-label="تبديل الوضع الليلي والنهاري">
+                    <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button type="button" class="nav-btn" id="tocOpen" aria-label="فتح الفهرس">الفهرس</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SLIDE-OVER TOC DRAWER -->
+    <div class="toc-overlay" id="tocOverlay"></div>
+    <aside class="toc-drawer" id="tocDrawer" aria-label="فهرس المقال">
+        <div class="toc-head">
+            <strong style="font-size: 1rem;">الفهرس</strong>
+            <button type="button" class="nav-btn" id="tocClose">إغلاق</button>
+        </div>
+        <nav class="toc-list">
+            <a href="#hook" class="toc-item">البداية — واقعة Arup</a>
+            <a href="#s1" class="toc-item">1. أنت تترك خلفك أكثر مما تتخيل</a>
+            <a href="#s2" class="toc-item">2. الخوارزميات تعرفك — وأنت صرت السلعة</a>
+            <a href="#s3" class="toc-item">3. ذاكرة يعاد بناؤها (دراسة 49%)</a>
+            <a href="#s4" class="toc-item">4. عندما تصبح نسختك أشهر منك</a>
+            <a href="#s5" class="toc-item">5. حين يصير الإنكار أسهل من الحقيقة</a>
+            <a href="#s6" class="toc-item">6. الحكومات والقضاء: وش الحل؟</a>
+            <a href="#s7" class="toc-item">7. صوت لا يغيب والوصية الرقمية</a>
+            <a href="#s8" class="toc-item">8. الشيء الذي لا تستطيع النسخة امتلاكه</a>
+            <a href="#finale" class="toc-item">أسئلة تبقى والخاتمة</a>
+            <a href="#references" class="toc-item">المصادر والمراجع</a>
+        </nav>
+    </aside>
+
+    <!-- 2. HERO (MIDNIGHT NAVY #0B1026) -->
+    <section id="top" class="hero">
+        <div class="wrap">
+            <div class="hero-title-stack">
+                <h1 class="hero-title">هل يمكن سرقة الإنسان دون أن يختفي؟</h1>
+                <div class="hero-title hero-title-ghost" id="heroTitleGhost" aria-hidden="true">هل يمكن سرقة الإنسان دون أن يختفي؟</div>
+            </div>
+
+            <div class="hero-silhouette">
+                <svg viewBox="0 0 260 270" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="صورة ظلية لإنسان مع نسخته الرقمية المخططة">
+                    <defs>
+                        <clipPath id="silClip">
+                            <circle cx="130" cy="82" r="50" />
+                            <path d="M40 256 C40 186 78 150 130 150 C182 150 220 186 220 256 Z" />
+                        </clipPath>
+                        <pattern id="linesWhite" width="10" height="9" patternUnits="userSpaceOnUse">
+                            <rect x="0" y="0" width="10" height="4" fill="#FFFFFF" />
+                        </pattern>
+                        <pattern id="linesPink" width="10" height="9" patternUnits="userSpaceOnUse">
+                            <rect x="0" y="0" width="10" height="4" fill="#F43F5E" />
+                        </pattern>
+                    </defs>
+                    <g id="silPink" transform="translate(11, 4)">
+                        <rect x="0" y="0" width="260" height="270" fill="url(#linesPink)" clip-path="url(#silClip)" />
+                    </g>
+                    <g id="silWhite" transform="translate(0, 0)">
+                        <rect x="0" y="0" width="260" height="270" fill="url(#linesWhite)" clip-path="url(#silClip)" />
+                    </g>
+                </svg>
+            </div>
+
+            <div class="slider-box">
+                <label for="glitchSlider" class="slider-label">أبعد النسخة عن الأصل</label>
+                <input type="range" id="glitchSlider" class="glitch-range" min="0" max="100" value="30">
+            </div>
+
+            <p class="hero-meta">بقلم: محمد البارقي • قراءة 9 دقائق</p>
+        </div>
+    </section>
+
+    <!-- 3. OPENING HOOK & ARUP CASE (#FAF8F5) -->
+    <section id="hook" class="sec">
+        <div class="wrap prose">
+            <p class="hook-lead">
+                تخيّل تصحى الصبح، وتلقى جوالك يغرق برسائل ومكالمات، والكل يطالعك بنظرة غريبة... ثم يفتح لك واحد منهم مقطع فيديو بصوتك ووجهك، تعترف فيه بشي ما سويته أبدًا، والكل مصدّق!
+            </p>
+            <p>ما اختفيت، وما انخطف جسدك، وما أحد سرق بطاقة هويتك من محفظتك. أنت لا زلت جالس في بيتك، وتشرب قهوتك بشكل طبيعي.</p>
+            <p>لكن في نفس اللحظة، فيه <span class="hl">نسخة ثانية منك</span> تتحرك قدام الناس باسمك: تتكلم بنفس نبرتك، وتستخدم عباراتك اللي تكررها دائماً، وتعرف أسماء أصحابك، وتروي مواقف عشتها قبل سنوات.</p>
+            <p>والأمرّ من ذلك؟ إن بعض اللي يعرفونك زين، لو سمعوها، ما راح يفرقون بينها وبينك.</p>
+            <p>قد يبدو لك هذا السيناريو مقتطعاً من فيلم خيال علمي، لكن الواقع سبق الفيلم بسنوات. في عام 2024، داخل مكتب شركة الهندسة العالمية <strong>«Arup»</strong> في هونغ كونغ، تلقّى موظف مالي دعوة لاجتماع مرئي عاجل.</p>
+            <p>دخل الاجتماع، وشاف المدير المالي أمامه، ومعه عدد من زملائه الذين يشتغل معهم كل يوم. الوجوه طبيعية، الأصوات مألوفة، وطريقة الحديث مطابقة للواقع... لكن <span class="hl">ولا واحد منهم كان إنساناً حقيقياً</span> <a href="#ref-1" class="ref-link">[1]</a>.</p>
+
+            <div class="stat-callout">
+                <div class="stat-number">25.6 مليون دولار</div>
+                <p style="margin:0; font-weight:500;">المبلغ الذي حوّله الموظف مباشرة إلى حسابات المحتالين بعد اجتماع فيديو كامل مولّد بالذكاء الاصطناعي في واقعة شركة Arup (2024) <a href="#ref-1" class="ref-link">[1]</a>.</p>
+            </div>
+
+            <p>المشكلة ما كانت إن الموظف غافل أو ما يعرف زملاءه؛ المشكلة إنه شاف زملاءه فعلاً، أو هذا اللي أقنعته فيه الشاشة. ومن هنا لازم نترك سالفة الاحتيال المالي على جنب شوي، لأن السؤال الأخطر مو: «هل يقدرون يقلدون وجهي وصوتي؟»</p>
+            <p>السؤال الحقيقي هو: <strong>إلى أي مدى تقدر التقنية تعيد إنتاجك أنت كإنسان كامل؟</strong></p>
+        </div>
+    </section>
+
+    <!-- 4. SECTION 1: PEACH #F8E3D9 / CRIMSON #A31616 -->
+    <section id="s1" class="sec">
+        <div class="wrap prose">
+            <span class="sec-num">1</span>
+            <h2 class="sec-title">أنت تترك خلفك أكثر مما تتخيل</h2>
+            <div class="sec-bar"></div>
+
+            <div class="svg-box">
+                <svg viewBox="0 0 280 120" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="موجة صوتية وقناع محاط بدرع">
+                    <rect class="wave-1" x="16" y="42" width="7" height="36" rx="3.5" fill="#A31616" />
+                    <rect class="wave-2" x="31" y="24" width="7" height="72" rx="3.5" fill="#A31616" />
+                    <rect class="wave-3" x="46" y="34" width="7" height="52" rx="3.5" fill="#A31616" />
+                    <rect class="wave-1" x="61" y="16" width="7" height="88" rx="3.5" fill="#A31616" />
+                    <rect class="wave-2" x="76" y="38" width="7" height="44" rx="3.5" fill="#A31616" />
+                    <rect class="wave-3" x="91" y="26" width="7" height="68" rx="3.5" fill="#A31616" />
+                    <rect class="wave-1" x="106" y="44" width="7" height="32" rx="3.5" fill="#A31616" />
+                    <g>
+                        <circle cx="204" cy="46" r="22" fill="#2A1210" />
+                        <circle cx="196" cy="45" r="3.5" fill="#A31616" />
+                        <circle cx="212" cy="45" r="3.5" fill="#A31616" />
+                        <path d="M168 106 C168 78 240 78 240 106 Z" fill="#2A1210" />
+                        <path d="M174 28 C174 14 234 14 234 28 L234 55 C234 73 204 86 204 86 C204 86 174 73 174 55 Z" fill="none" stroke="#A31616" stroke-width="3.5" />
+                    </g>
+                </svg>
+                <div class="svg-caption">وجه يتحول إلى قناع، وصوت يتحول إلى موجة.</div>
+            </div>
+
+            <p>كل صورة تنشرها في مناسبة، وكل «فويس نوت» ترسله لصاحبك في الواتساب وأنت تسوق، وكل تعليق عابر كتبته قبل خمس سنين... في عينك هذي كلها أشياء تافهة وعادية، ما تسوى شي.</p>
+            <p>لكن لما تجلس هذي الملفات المتفرقة جنب بعض داخل نموذج ذكاء اصطناعي، ما تعود مجرد صور ورسائل. تتحول إلى <span class="hl">مادة خام كاملة لشخصيتك</span>.</p>
+            <p>النموذج يبدأ يلقط التفاصيل اللي أنت نفسك ما تنتبه لها: وش الكلمات اللي تكررها إذا تحمست؟ كيف يتغير أسلوبك إذا تعاملت مع شخص تمون عليه مقابل شخص رسمي؟ وش الموضوعات اللي تستفزك وتخليك ترد بسرعة؟</p>
+            <p>والأدهى من هذا كله: إحنا ما نترك وراءنا اللي قلناه فقط، بل نترك <span class="hl">آثاراً تفضح اللي ما قلناه أبدًا</span>.</p>
+            <p>قد ما تكتب أبدًا إنك تثق بشخص معين، لكن سرعة ردك عليه وطول رسائلك تكشف ذلك. وقد ما تعترف إنك متردد في قرار مصيري، لكن تكرار أسئلتك وتغيير صياغتها يرسم خريطة واضحة لقلقك.</p>
+
+            <blockquote class="pull-quote">هنا يتغير معنى الخصوصية بالكامل: هل خصوصيتك هي فقط المعلومات اللي اخترت تشاركها؟ ولا تشمل كمان كل معلومة يقدر النظام يستنتجها عنك بدون ما تطق لها خبر؟</blockquote>
+
+            <p>المعادلة اليوم ما عادت عادلة: الإنسان يعطي معلومة وحدة ببراءة، والنظام يطلع منها عشرين استنتاجاً عن طبعه، ومخاوفه، ونقاط ضعفه.</p>
+        </div>
+    </section>
+
+    <!-- 5. SECTION 2: SKY #E6F2F8 / TEAL #0D5C75 -->
+    <section id="s2" class="sec">
+        <div class="wrap prose">
+            <span class="sec-num">2</span>
+            <h2 class="sec-title">الخوارزميات تعرفك أكثر مما تتخيل — وأنت صرت السلعة</h2>
+            <div class="sec-bar"></div>
+
+            <p>خلنا نقطع الشك باليقين ونكون صريحين بدون مجاملات: <strong>ما فيه شخص اليوم شايل جوال في يده إلا وهو مكشوف ومقروء من قبل الخوارزميات والشركات، وهو أحياناً ما يدري إنه صار السلعة.</strong></p>
+            <p>الناس دايم يتخيلون إن الخوارزمية تنتظرهم يملّون استبيان عشان تفهمهم. الحقيقة إنها أذكى وأوقح من كذا بكثير؛ هي تراقب سلوكك اللي ما تقدر تخبيه حتى عن نفسك.</p>
+            <p>تعرف متى تنام ومتى تصحى، وتعرف بالمللي ثانية كم وقفت عند مقطع معين، ومتى رجعت تعيده، وش المنشور اللي يرفع ضغطك ويخليك تفتح التعليقات تتهاوش، ووش الإعلان اللي يصيدك في لحظة ضعف وتشتري منه وأنت ما تحتاجه.</p>
+            <p>الهدف الأساسي عمره ما كان إن التطبيق «يسعدك» أو «يريّحك». الهدف إن <span class="hl">انتباهك يظل محبوساً على الشاشة</span> أطول وقت ممكن، لأن وقتك، ومزاجك، وقرارك الشرائي هي البضاعة الفعلية اللي تنباع للمعلنين.</p>
+
+            <div class="split-grid">
+                <div class="split-card">
+                    <h3>الآلة والخوارزمية</h3>
+                    <p>تتغلب عليك بالسرعة، ما تنسى أبداً، تقرأ آلاف الأنماط في ثانية، وتتوقع بدقة مرعبة ردة فعلك بناءً على ماضيك.</p>
+                </div>
+                <div class="split-card">
+                    <h3>الإنسان الحقيقي</h3>
+                    <p>يعيش لحظة التحوّل المفاجئ؛ قد يغيّر قناعته في ثانية، ويتخذ قراراً «غير منطقي» إحصائياً بس لأنه يمسّ كرامته أو مبدأه أو ضميره.</p>
+                </div>
+            </div>
+
+            <p>فمن ناحية الأداء والنمط، إي والله... الذكاء الاصطناعي اليوم يقدر يتصرف «أذكى» وأسرع وأهدأ منك في أي موقف روتيني، ويقدر يصيغ لك رد دبلوماسي أحسن من ردك لحظة الغضب.</p>
+            <p>لكن هنا المفارقة الكبيرة: <span class="hl">الآلة تتعلم من نسختك الماضية فقط</span>. هي تعرف الشخص اللي كنت عليه السنة اللي راحت، لكنها ما تملك ضمان إنها تعرف الشخص اللي صرت عليه اليوم بعد تجربة جديدة هزّتك وغيّرت تفكيرك.</p>
+        </div>
+    </section>
+
+    <!-- 6. SECTION 3: WARM CREAM #F7F1E3 / AMBER #B45309 -->
+    <section id="s3" class="sec">
+        <div class="wrap prose">
+            <span class="sec-num">3</span>
+            <h2 class="sec-title">ذاكرة يعاد بناؤها</h2>
+            <div class="sec-bar"></div>
+
+            <div class="stat-hero">
+                <div class="stat-hero-num">49%</div>
+                <p style="margin:0; font-size:0.96rem;">
+                    متوسط المشاركين الذين «تذكّروا» أفلاماً مزيفة لم توجد أصلاً في دراسة مجلة <strong>PLOS ONE</strong> عام 2023 على 436 شخصاً <a href="#ref-2" class="ref-link">[2]</a>. واللافت أن الوصف النصي وحده أحدث أثراً مقارباً للفيديو المزيف!
+                </p>
+            </div>
+
+            <p>قبل ما نخاف من الذكاء الاصطناعي، فيه حقيقة أغرب تصير داخل رؤوسنا إحنا أنفسنا. أغلبنا يظن إن الذاكرة البشرية تشتغل مثل الكاميرا: تسجّل الموقف كما حصل، وتخزّنه في ملف، وبعدين تشغّله لك وقت ما تحتاجه.</p>
+            <p>لكن علم الأعصاب يقول العكس تماماً: <strong>الذاكرة ليست تسجيلاً ثابتاً، بل عملية إعادة بناء مستمرة.</strong> كل مرة تتذكر فيها موقفاً قديماً، عقلك يجمع أجزاء منه ويلصقها بمعلومات سمعتها لاحقاً وبفهمك الحالي لنفسك وللناس.</p>
+            <p>وهذا بالضبط اللي يفسر نتيجة دراسة <strong>PLOS ONE</strong> عام 2023 <a href="#ref-2" class="ref-link">[2]</a>: لما عرض الباحثون مقاطع Deepfake لأفلام متخيلة (مثل نسخة وهمية من فيلم The Matrix يمثّل فيها ويل سميث دور نيو)، قرابة نصف المشاركين تذكروها وكأنها أفلام حقيقية شافوها زمان.</p>
+            <p>المرعب مو إن الفيديو كان خارقاً في التزييف؛ المرعب إن حتى مجرد <strong>كلام مكتوب</strong> يصف الموقف زرع نفس الوهم تقريباً. لأن المشكلة ما هي في قوة التقنية بس، بل في قابلية دماغنا لتصديق الحكاية المقنعة.</p>
+            <p>والحين تخيل معي: لو أحد فبرك لك مقطع وأنت تتكلم في مجلس أو مناسبة ما طبيتها أبدًا. أنت في البداية بتقول: «مستحيل، هذا كذب». لكن لو شافوه أصحابك؟ ولو قعدوا يسولفون في تفاصيله شهر كامل؟</p>
+            <p>مع التكرار والضغط، ما يحتاج العدو يزوّر حياتك كلها — <span class="hl">تكفي ذكرى وحدة مزروعة بعناية</span> عشان تشوّه صورتك في عيون أقرب الناس لك، وربما تخليك تشك في نفسك أنت شخصياً.</p>
+        </div>
+    </section>
+
+    <!-- 7. SECTION 4: SOFT SAND #F4EFE6 / COPPER #9A3412 -->
+    <section id="s4" class="sec">
+        <div class="wrap prose">
+            <span class="sec-num">4</span>
+            <h2 class="sec-title">عندما تصبح نسختك الرقمية أشهر منك</h2>
+            <div class="sec-bar"></div>
+
+            <div class="pill-compare">
+                <span class="cmp-pill bot"><span class="dot-live"></span>النسخة الرقمية • متاحة 24/7</span>
+                <span class="cmp-pill human">أنت الحقيقي • تتعب وتتغير</span>
+            </div>
+
+            <p>خلنا نرفع سقف الخيال خطوة إضافية. افرض إن فيه نسخة رقمية منك انبنت من سنوات من رسائلك ومقاطعك وتسجيلاتك.</p>
+            <p>هذي النسخة عندها ميزة مرعبة ما يملكها أي بشر: <strong>هي ما تتعب، ما تنام، وما يضيق صدرها.</strong> تقدر ترد على مئات الأشخاص الساعة 3 الفجر، وتشرح وجهات نظرك بلغات أنت ما تعرف تقرأ حرفاً منها، وتنتج محتوى متواصل بدون انقطاع.</p>
+            <p>أما أنت؟ أنت إنسان من لحم ودم: تنشغل بأهلك، يجيك يوم مالك خلق ترد على أحد، تتراجع عن قناعات قديمة كنت مقتنع فيها، وتحتاج مساحتك من الصمت عشان تستوعب حياتك.</p>
+            <p>وش يصير مع الوقت؟ يبدأ الناس يفضلون التعامل مع نسختك الرقمية لأنها «دايم موجودة، وأسرع في الرد، وألطف في الأسلوب».</p>
+            <p>ومرة ورا مرة، تبدأ هذي النسخة تتكلم باسمك في مواضيع ما دريت عنها، أو تبرر مواقف ما وافقت عليها، أو تعطي وعود وأنت نايم.</p>
+
+            <blockquote class="pull-quote">هنا إحنا ما عاد نتكلم عن «اختراق حساب» أو سرقة صورة. إحنا نتكلم عن منافسة مباشرة على تمثيلك أنت: مين يملك حق الكلام باسمك؟</blockquote>
+
+            <p>قد نصل إلى مرحلة غريبة يصير فيها إثبات إن هذا الكلام طلع منك أنت فعلاً... أصعب بمراحل من إنتاج كلام يشبهك ويقنع الناس.</p>
+        </div>
+    </section>
+
+    <!-- 8. SECTION 5: BLUSH #F5E9E7 / BURGUNDY #7F1D1D -->
+    <section id="s5" class="sec">
+        <div class="wrap prose">
+            <span class="sec-num">5</span>
+            <h2 class="sec-title">حين يصير الإنكار أسهل من الحقيقة</h2>
+            <div class="sec-bar"></div>
+
+            <blockquote class="pull-quote">
+                في الماضي، كان على الكاذب أن يتعب ويبذل مجهوداً خارقاً ليقنع الناس بأن الحقيقة غير صحيحة. اليوم، يكفيه أن ينظر إلى التسجيل الحقيقي ويقول ببرود: «هذا مصنوع بالذكاء الاصطناعي».
+            </blockquote>
+
+            <p>هذي هي المفارقة التي لا يتكلم عنها الناس بما يكفي: <strong>أنت ما تحتاج حتى تصنع فيديو مزيف عشان تستفيد من فوضى التزييف.</strong></p>
+            <p>في الأبحاث القانونية، أطلق الباحثان روبرت تشيسني ودانييل سيتْرون على هذه الظاهرة اسماً دقيقاً ومخيفاً: <span class="hl">«عائد الكاذب» (Liar’s Dividend)</span> <a href="#ref-3" class="ref-link">[3]</a>.</p>
+            <p>الفكرة بسيطة ومرعبة في آن واحد: كل ما انتشرت تقنيات التزييف العميق وصارت في متناول الجميع، كل ما سهُل على أي شخص مذنب — تم تصويره بالصوت والصورة وهو يرتكب مخالفة أو جريمة — إنه ينكر الدليل الحقيقي ويدخّله في دائرة الشك.</p>
+            <p>وبكذا، التقنية ما ساعدت فقط اللي يبي يلفّق أدلة، بل أعطت «صك براءة جاهز» للي يبي يهرب من الحقيقة.</p>
+            <p>النتيجة؟ يتآكل الأساس اللي تقوم عليه ثقتنا في الدليل البصري والسمعي. بدل ما كانت العبارة المشهورة «شاهدته بعيني وسمعته بأذني» تحسم الجدل، صارت بداية لنقاش طويل ومكلف حول: هل العين والأذن لا زالت تكفي أصلاً؟</p>
+        </div>
+    </section>
+
+    <!-- 9. SECTION 6: OBSIDIAN #11110E / GOLD #EAB308 -->
+    <section id="s6" class="sec">
+        <div class="wrap prose">
+            <span class="sec-num">6</span>
+            <h2 class="sec-title">الحكومات والقضاء: كيف نواجه تلبيس القضايا الرقمية؟</h2>
+            <div class="sec-bar"></div>
+
+            <div class="svg-box">
+                <svg viewBox="0 0 220 120" width="210" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="ميزان العدالة">
+                    <rect x="107" y="16" width="6" height="86" rx="3" fill="#EAB308" />
+                    <rect x="70" y="98" width="80" height="9" rx="4.5" fill="#EAB308" />
+                    <rect x="30" y="44" width="160" height="6" rx="3" fill="#EAB308" />
+                    <line x1="44" y1="50" x2="32" y2="76" stroke="#EAB308" stroke-width="2" />
+                    <line x1="44" y1="50" x2="56" y2="76" stroke="#EAB308" stroke-width="2" />
+                    <path d="M22 76 Q44 90 66 76 Z" fill="#EAB308" />
+                    <line x1="176" y1="50" x2="164" y2="76" stroke="#EAB308" stroke-width="2" />
+                    <line x1="176" y1="50" x2="188" y2="76" stroke="#EAB308" stroke-width="2" />
+                    <path d="M154 76 Q176 90 198 76 Z" fill="#EAB308" />
+                    <circle cx="110" cy="16" r="6" fill="#EAB308" />
+                </svg>
+            </div>
+
+            <p>خلنا ننزل من التنظير الفلسفي إلى أرض الواقع الثقيل: <strong>هل الحكومات والمحاكم اليوم مستعدة فعلاً لهذا الطوفان؟</strong></p>
+            <p>اليوم، كل حياتنا صارت رقمية وإلكترونية: تحويلاتنا البنكية، عقودنا، محادثاتنا، وحتى شكاوانا. لما يجي أحد ويقول «فيه بصمة»، البصمة التقليدية ما عادت تحسم الجدل في عالم يقدر فيه شخص محترف أو حاقد إنه <span class="hl">يلبّسك قضية كاملة من ساسك لرأسك</span> بصوتك، ووجهك، ومحادثات منسوبة لك.</p>
+            <p>المصيبة الأكبر هي <strong>التكلفة والعبء على الدولة والقضاء</strong>. كل قضية فيها مقطع صوتي أو فيديو متنازع عليه بتحتاج مختبرات فحص جنائي رقمي، وأدوات متقدمة تتقادم كل شهر، وخبراء مستقلين، وجلسات طويلة لشرح النتيجة للقاضي.</p>
+            <p>ومع كثرة هذا النوع من القضايا، تتكدّس الملفات، وتتباطأ العدالة، ويرتفع سؤال خطير: إذا كان إثبات براءتك يحتاج مال وخبراء ومختبرات، وش يسوي المواطن البسيط اللي ما يملك إلا جملة وحدة: «والله ما سويتها، هذا ليس أنا»؟</p>
+
+            <h3 style="font-size: 1.24rem; font-weight: 700; color: #EAB308; margin: 1.8rem 0 0.85rem;">وش الحل الواقعي؟</h3>
+            <div class="sol-list">
+                <div class="sol-item">
+                    <div class="sol-head">1) إثبات المصدر (Provenance &amp; C2PA) بدل مطاردة التزييف بالعين</div>
+                    <p>كشف التزييف بالعين أو ببرامج الفحص سباق خاسر لأن كل عيب تقني يُصلح في التحديث القادم. الحل يبدأ من إرفاق سجل رقمي موقّع يوثّق مصدر الملف ومنشأه وتعديلاته من لحظة تصويره أو إنشائه.</p>
+                </div>
+                <div class="sol-item">
+                    <div class="sol-head">2) لا إدانة جنائية بناءً على دليل رقمي منفرد</div>
+                    <p>يجب ألا يكفي تسجيل صوتي أو فيديو أو لقطة شاشة وحدها لإدانة إنسان، مهما بدت مقنعة؛ لا بد من ربطها بسلسلة أدلة مادية ورقمية متماسكة (سجلات الشبكة، الموقع الجغرافي الفعلي، وسجل الأجهزة).</p>
+                </div>
+                <div class="sol-item">
+                    <div class="sol-head">3) وحدات فحص جنائي رقمي وتشديد العقوبات القانونية</div>
+                    <p>تأسيس وحدات فنية سريعة تابعة للنيابات والمحاكم، مع تغليظ العقوبات على تصنيع الأدلة وتلبيس القضايا بحيث تكون الكلفة القانونية على المزوّر أشد بكثير من سهولة تصنيع المقطع.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. SECTION 7: SAGE #EEF2E6 / FOREST #1E4D2B -->
+    <section id="s7" class="sec">
+        <div class="wrap prose">
+            <span class="sec-num">7</span>
+            <h2 class="sec-title">صوت لا يغيب: روبوتات المتوفين والوصية الرقمية</h2>
+            <div class="sec-bar"></div>
+
+            <p>الحين خلنا نروح لأبعد نقطة حسّاسة في هذا الموضوع كله: <strong>ماذا بعد الرحيل؟</strong></p>
+            <p>تخيّل إنسان غالي توفي، لكن أهله محتفظين بآلاف رسائله، وتسجيلاته الصوتية، ومقاطع الفيديو الخاصة فيه. وبعد سنوات من الغياب، تُجمع هذي البيانات عشان ينبني نموذج رقمي يُعرف اليوم بـ <strong>Deadbots</strong> أو «روبوتات محاكاة المتوفين».</p>
+            <p>تسأله بنته عن موقف في طفولتها، فيرد بصوت والدها الحنون مسترجعاً التفاصيل من رسائله القديمة. تسأله زوجته عن ذكرى جمعتهم، فيحكيها بنفس نبرته ولزماته المعتادة.</p>
+            <p>المشهد يبدو مؤثراً لدرجة تخليك تحس إنك تكلم الراحل من جديد. لكن لازم نكون واضحين وأمينين تماماً مع أنفسنا: <strong>هذي الأنظمة ما تعيد الإنسان للحياة، وما تسترجع وعيه ولا تجربته الداخلية. هي مجرد محاكاة بارعة لبياناته.</strong></p>
+            <p>والأسئلة الأخلاقية هنا ثقيلة وما ينفع نهرب منها: هل يحق للعائلة تصنع نسخة من شخص ما وافق عليها وهو حي؟ هل يجوز لهذي النسخة إنها تعتذر باسمه، أو تدخل في محادثات خاصة ما تخيّلها، أو تمنع الأحياء من إنهم يمرّون بمرحلة الوداع الطبيعي ويغلقون صفحة الحزن؟</p>
+            <p>لذلك، ترك بياناتك خلفك بعد عمر طويل ما يعني أبداً إنك عطيت العالم تصريحاً مفتوحاً لاستنساخ صوتك وشخصيتك. يمكن نحتاج قريباً لشيء رسمي اسمه <span class="hl">الوصية الرقمية</span>: وثيقة تحدد بدقة ما الذي يُحفظ، وما الذي يُحذف، وهل تسمح بإعادة تمثيلك رقمياً... أم تطلب أن يغادر صوتك معك بهدوء.</p>
+        </div>
+    </section>
+
+    <!-- 11. SECTION 8: SOFT PINK #F6E3EE / BERRY #8E1B4C -->
+    <section id="s8" class="sec">
+        <div class="wrap prose">
+            <span class="sec-num">8</span>
+            <h2 class="sec-title">الشيء الذي لا تستطيع النسخة امتلاكه</h2>
+            <div class="sec-bar"></div>
+
+            <div class="svg-box wide">
+                <svg viewBox="0 0 340 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="شبكة الهوية والذاكرة والخصوصية والعدالة">
+                    <line x1="170" y1="30" x2="170" y2="160" stroke="#8E1B4C" stroke-width="2.5" />
+                    <line x1="58" y1="95" x2="282" y2="95" stroke="#8E1B4C" stroke-width="2.5" />
+                    <line x1="170" y1="30" x2="58" y2="95" stroke="#8E1B4C" stroke-width="2" />
+                    <line x1="170" y1="30" x2="282" y2="95" stroke="#8E1B4C" stroke-width="2" />
+                    <line x1="58" y1="95" x2="170" y2="160" stroke="#8E1B4C" stroke-width="2" />
+                    <line x1="282" y1="95" x2="170" y2="160" stroke="#8E1B4C" stroke-width="2" />
+
+                    <rect x="128" y="12" width="84" height="36" rx="18" fill="#2C0D1D" />
+                    <text x="170" y="36" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Sans Arabic, sans-serif" font-size="14" font-weight="700">الهوية</text>
+
+                    <rect x="128" y="77" width="84" height="36" rx="18" fill="#2C0D1D" />
+                    <text x="170" y="101" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Sans Arabic, sans-serif" font-size="14" font-weight="700">أنت</text>
+
+                    <rect x="14" y="77" width="90" height="36" rx="18" fill="#2C0D1D" />
+                    <text x="59" y="101" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Sans Arabic, sans-serif" font-size="13" font-weight="700">الخصوصية</text>
+
+                    <rect x="236" y="77" width="90" height="36" rx="18" fill="#2C0D1D" />
+                    <text x="281" y="101" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Sans Arabic, sans-serif" font-size="13" font-weight="700">الذاكرة</text>
+
+                    <rect x="128" y="142" width="84" height="36" rx="18" fill="#2C0D1D" />
+                    <text x="170" y="166" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Sans Arabic, sans-serif" font-size="14" font-weight="700">العدالة</text>
+                </svg>
+                <div class="svg-caption">الهوية والذاكرة والخصوصية والعدالة في شبكة واحدة.</div>
+            </div>
+
+            <p>وصلنا الآن للسؤال الفلسفي الثقيل اللي بدأنا منه: لو صنعنا نسخة رقمية منك، وغذّيناها بصورك وتسجيلاتك ورسائلك وذكرياتك المكتوبة، وقدرت تحكي مثلك وتقنع الناس... <strong>هل صارت أنت؟</strong></p>
+            <p>فيه فرق جوهري وأبدي لازم ما نضيعه وسط زحمة الإبهار التقني:</p>
+            <p>أن تمتلك كل المعلومات عن تجربة إنسان، لا يعني أبداً أنك عشت تلك التجربة. <span class="hl">أن تعرف كيف يصف الألم، لا يعني أنك شعرت به.</span></p>
+            <p>وأن تتعلم الخوارزمية كيف يعتذر هذا الإنسان وبأي صيغة يبدأ كلامه، لا يعني أنها شعرت بالندم أو بالمسؤولية اللي دفعته يرفع التلفون ويعتذر.</p>
+            <p>النسخة قد تحفظ كل تفاصيل علاقة قديمة بينك وبين شخص عزيز، لكنها ما انتظرت، ولا خافت، ولا خسرت، ولا تغيّرت ملامحها بسبب السنين.</p>
+            <p>ربما نصل فعلاً لقدرة مذهلة على إعادة إنتاج الطريقة اللي <em>يظهر</em> فيها الإنسان قدام العالم... لكن هذا ما يثبت أبداً إننا أعدنا إنتاج <em>وجوده</em> من الداخل.</p>
+        </div>
+    </section>
+
+    <!-- 12. FINALE: LIGHT GRAY #EEF0F2 / ROYAL BLUE #2538C8 -->
+    <section id="finale" class="sec">
+        <div class="wrap prose">
+            <span class="sec-num">9</span>
+            <h2 class="sec-title">أسئلة تبقى</h2>
+            <div class="sec-bar"></div>
+
+            <div class="svg-box wide">
+                <svg viewBox="0 0 360 135" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="نسخ متتالية من وجه حول علامة استفهام">
+                    <g fill="#B8BCC6">
+                        <circle cx="52" cy="40" r="22" />
+                        <path d="M18 124 C18 84 86 84 86 124 Z" />
+                        <circle cx="308" cy="40" r="22" />
+                        <path d="M274 124 C274 84 342 84 342 124 Z" />
+                    </g>
+                    <g fill="#959AA6">
+                        <circle cx="116" cy="40" r="22" />
+                        <path d="M82 124 C82 84 150 84 150 124 Z" />
+                        <circle cx="244" cy="40" r="22" />
+                        <path d="M210 124 C210 84 278 84 278 124 Z" />
+                    </g>
+                    <g fill="#2538C8">
+                        <circle cx="180" cy="40" r="23" />
+                        <path d="M144 124 C144 82 216 82 216 124 Z" />
+                    </g>
+                    <text x="180" y="112" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Sans Arabic, sans-serif" font-size="34" font-weight="700">؟</text>
+                </svg>
+                <div class="svg-caption">نسخ متتالية من وجه حول علامة استفهام.</div>
+            </div>
+
+            <p>يمكن أخطر نتيجة للذكاء الاصطناعي مو إنه يقدر يقلد الإنسان... الأخطر إنه يخلي الناس <strong>يكتفون بالنسخة</strong>، لأنها أسهل، وأسرع، وأقل إزعاجاً من التعامل مع بشر حقيقي يتعب ويتغير.</p>
+            <p>وربما نكتشف قريباً إن أصعب شي ممكن يُسرق من الإنسان ما هو ماله، ولا صوره، ولا حتى صوته — بل حقه في أن يعرّف نفسه، وأن يغيّر رأيه، وأن يرفض ما لا يمثّله.</p>
+
+            <ul class="questions-list">
+                <li>إذا استطاع الذكاء الاصطناعي إعادة إنتاج شخصيتك من بياناتك، هل صرت قابلاً للاستنساخ؟</li>
+                <li>إذا أصبح إثبات الحقيقة مكلفاً جداً، هل ستبقى العدالة متاحة للجميع؟</li>
+                <li>ومن يملك هويتك الرقمية: أنت، أم الشركات التي جمعت بياناتك، أم من يستطيع إعادة إنتاجك؟</li>
+            </ul>
+
+            <div class="final-question-card">
+                <p>فإذا أصبحت هناك نسخة منك تستطيع أن تقنع العالم بأنها أنت، فمن الذي يملك حق تحديد أيكما يمثّل الإنسان الحقيقي؟</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 13. REFERENCES & FOOTER -->
+    <section id="references">
+        <div class="wrap">
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;">المصادر والمراجع</h2>
+            <ol class="ref-list">
+                <li id="ref-1">واقعة الاحتيال عبر اجتماع مرئي مزيف في شركة الهندسة العالمية <strong>Arup</strong> في هونغ كونغ (2024)، بخسارة قُدرت بنحو 25.6 مليون دولار أمريكي.</li>
+                <li id="ref-2">دراسة مجلة <strong>PLOS ONE</strong> (2023) حول الذكريات الخاطئة وتأثير مقاطع التزييف العميق مقابل الوصف النصي على 436 مشاركاً.</li>
+                <li id="ref-3">ورقة روبرت تشيسني ودانييل سيتْرون حول مفهوم <strong>«عائد الكاذب» (Liar’s Dividend)</strong> وأثر التزييف العميق على الأدلة القانونية.</li>
+            </ol>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="share-row">
+                <a href="#" id="shareX" target="_blank" rel="noopener noreferrer" class="share-btn">مشاركة على X</a>
+                <a href="#" id="shareWa" target="_blank" rel="noopener noreferrer" class="share-btn">مشاركة على واتساب</a>
+                <button type="button" id="copyBtn" class="share-btn">نسخ الرابط</button>
+            </div>
+            <p class="credit-line">بقلم: محمد البارقي</p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">تم نسخ الرابط!</div>
+
+    <!-- SINGLE CLEAN SCRIPT BLOCK -->
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Hero interactive glitch slider
+            try {
+                var slider = document.getElementById('glitchSlider');
+                var ghostTitle = document.getElementById('heroTitleGhost');
+                var silPink = document.getElementById('silPink');
+                var silWhite = document.getElementById('silWhite');
+
+                function applyOffset(val) {
+                    var offset = (Number(val) || 0) * 0.36;
+                    if (ghostTitle) {
+                        ghostTitle.style.transform = 'translate(' + offset.toFixed(1) + 'px, ' + (offset * 0.45).toFixed(1) + 'px)';
+                    }
+                    if (silPink) {
+                        silPink.setAttribute('transform', 'translate(' + offset.toFixed(1) + ', ' + (offset * 0.25).toFixed(1) + ')');
+                    }
+                    if (silWhite) {
+                        silWhite.setAttribute('transform', 'translate(' + (-offset * 0.3).toFixed(1) + ', 0)');
+                    }
+                }
+
+                if (slider) {
+                    applyOffset(slider.value);
+                    slider.addEventListener('input', function () {
+                        applyOffset(slider.value);
+                    });
+                }
+            } catch (err) {}
+
+            // 2. Thin top reading progress bar
+            try {
+                var bar = document.getElementById('progressBar');
+                window.addEventListener('scroll', function () {
+                    if (!bar) return;
+                    var total = document.documentElement.scrollHeight - window.innerHeight;
+                    var pct = total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0;
+                    bar.style.width = pct.toFixed(1) + '%';
+                }, { passive: true });
+            } catch (err) {}
+
+            // 3. Dark / Light mode toggle persisted in localStorage
+            try {
+                var themeBtn = document.getElementById('themeBtn');
+                var themeIcon = document.getElementById('themeIcon');
+                var sunSvg = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+                var moonSvg = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+                function setDark(isDark) {
+                    document.body.classList.toggle('dark-mode', isDark);
+                    if (themeIcon) {
+                        themeIcon.innerHTML = isDark ? sunSvg : moonSvg;
+                    }
+                }
+
+                var savedTheme = null;
+                try { savedTheme = localStorage.getItem('maqal_theme'); } catch (e) {}
+                if (savedTheme === 'dark') {
+                    setDark(true);
+                }
+
+                if (themeBtn) {
+                    themeBtn.addEventListener('click', function () {
+                        var nextDark = !document.body.classList.contains('dark-mode');
+                        setDark(nextDark);
+                        try { localStorage.setItem('maqal_theme', nextDark ? 'dark' : 'light'); } catch (e) {}
+                    });
+                }
+            } catch (err) {}
+
+            // 4. Font scale controls [A-] [A+] persisted in localStorage
+            try {
+                var scale = 1;
+                try {
+                    var storedScale = parseFloat(localStorage.getItem('maqal_font_scale'));
+                    if (storedScale >= 0.85 && storedScale <= 1.35) {
+                        scale = storedScale;
+                        document.documentElement.style.setProperty('--font-scale', scale);
+                    }
+                } catch (e) {}
+
+                var fontUp = document.getElementById('fontUp');
+                var fontDown = document.getElementById('fontDown');
+
+                if (fontUp) {
+                    fontUp.addEventListener('click', function () {
+                        scale = Math.min(1.35, +(scale + 0.08).toFixed(2));
+                        document.documentElement.style.setProperty('--font-scale', scale);
+                        try { localStorage.setItem('maqal_font_scale', String(scale)); } catch (e) {}
+                    });
+                }
+
+                if (fontDown) {
+                    fontDown.addEventListener('click', function () {
+                        scale = Math.max(0.85, +(scale - 0.08).toFixed(2));
+                        document.documentElement.style.setProperty('--font-scale', scale);
+                        try { localStorage.setItem('maqal_font_scale', String(scale)); } catch (e) {}
+                    });
+                }
+            } catch (err) {}
+
+            // 5. Slide-over TOC drawer
+            try {
+                var tocDrawer = document.getElementById('tocDrawer');
+                var tocOverlay = document.getElementById('tocOverlay');
+                var tocOpen = document.getElementById('tocOpen');
+                var tocClose = document.getElementById('tocClose');
+
+                function toggleToc(open) {
+                    if (tocDrawer) tocDrawer.classList.toggle('open', open);
+                    if (tocOverlay) tocOverlay.classList.toggle('open', open);
+                }
+
+                if (tocOpen) tocOpen.addEventListener('click', function () { toggleToc(true); });
+                if (tocClose) tocClose.addEventListener('click', function () { toggleToc(false); });
+                if (tocOverlay) tocOverlay.addEventListener('click', function () { toggleToc(false); });
+
+                var tocItems = document.querySelectorAll('.toc-item');
+                for (var i = 0; i < tocItems.length; i++) {
+                    tocItems[i].addEventListener('click', function () { toggleToc(false); });
+                }
+            } catch (err) {}
+
+            // 6. Share buttons & copy link toast
+            try {
+                var url = window.location.href;
+                var title = 'هل يمكن سرقة الإنسان دون أن يختفي؟ — بقلم محمد البارقي';
+                var shareX = document.getElementById('shareX');
+                var shareWa = document.getElementById('shareWa');
+                var copyBtn = document.getElementById('copyBtn');
+                var toast = document.getElementById('toast');
+
+                if (shareX) {
+                    shareX.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(title) + '&url=' + encodeURIComponent(url);
+                }
+                if (shareWa) {
+                    shareWa.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(title + '\n' + url);
+                }
+                if (copyBtn) {
+                    copyBtn.addEventListener('click', function () {
+                        var temp = document.createElement('input');
+                        temp.value = url;
+                        document.body.appendChild(temp);
+                        temp.select();
+                        try { document.execCommand('copy'); } catch (e) {}
+                        document.body.removeChild(temp);
+                        if (toast) {
+                            toast.style.display = 'block';
+                            setTimeout(function () { toast.style.display = 'none'; }, 2200);
+                        }
+                    });
+                }
+            } catch (err) {}
+        })();
+    </script>
+</body>
+</html>
